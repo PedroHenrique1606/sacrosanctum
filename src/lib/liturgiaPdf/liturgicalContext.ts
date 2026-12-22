@@ -23,6 +23,7 @@ export type LiturgicalContext = {
   numeroDomingo?: number;
   cicloLiturgico: "A" | "B" | "C";
   anoLiturgico: number;
+  isOitavaNatal: boolean;
 };
 
 function normalize(text: string): string {
@@ -32,7 +33,29 @@ function normalize(text: string): string {
     .toLowerCase();
 }
 
-function detectTempo(titulo: string): TempoLiturgico {
+function isOitavaNatal(data: Date): boolean {
+  const mes = data.getMonth();
+  const dia = data.getDate();
+  return (mes === 11 && dia >= 25) || (mes === 0 && dia === 1);
+}
+
+function isTempoNatal(titulo: string, data: Date): boolean {
+  if (
+    titulo.includes("natal") ||
+    titulo.includes("epifania") ||
+    titulo.includes("sagrada familia") ||
+    titulo.includes("maria mae de deus") ||
+    titulo.includes("batismo do senhor")
+  ) {
+    return true;
+  }
+
+  const mes = data.getMonth();
+  const dia = data.getDate();
+  return (mes === 11 && dia >= 25) || (mes === 0 && dia <= 13);
+}
+
+function detectTempo(titulo: string, data: Date): TempoLiturgico {
   if (titulo.includes("advento")) return "advento";
   if (titulo.includes("quaresima") || titulo.includes("quaresma")) {
     return "quaresma";
@@ -45,7 +68,7 @@ function detectTempo(titulo: string): TempoLiturgico {
   ) {
     return "pascoa";
   }
-  if (titulo.includes("natal") || titulo.includes("epifania")) {
+  if (isTempoNatal(titulo, data)) {
     return "natal";
   }
   if (titulo.includes("tempo comum")) return "tempo-comum";
@@ -126,11 +149,12 @@ export function buildLiturgicalContext(
     isFesta,
     isMemoria,
     isFeria,
-    tempo: detectTempo(tituloNormalizado),
+    tempo: detectTempo(tituloNormalizado, data),
     cor,
     numeroDomingo,
     cicloLiturgico: ciclo,
     anoLiturgico: ano,
+    isOitavaNatal: isOitavaNatal(data),
   };
 }
 

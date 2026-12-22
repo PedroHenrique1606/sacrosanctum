@@ -36,6 +36,15 @@ import {
   type PdfContext,
 } from "./pdfLayout";
 import {
+  deveCantarGloria,
+  deveDizerCredo,
+  GLORIA,
+  nomePrefacio,
+  SANTO,
+  secoesRitoComunhao,
+  textoCredo,
+} from "./ordinarioMissa";
+import {
   getLiturgicalContextForPdf,
   selecionarOracaoEucaristica,
 } from "./selectOracaoEucaristica";
@@ -82,9 +91,9 @@ function writeSectionTitle(
 ) {
   ctx.sectionNumber += 1;
   const label = `${ctx.sectionNumber}. ${title}`;
-  const suffix = reference ? `        (${reference})` : "";
+  const suffix = reference ? `  (${reference})` : "";
 
-  ensureSpace(ctx, LINE_HEIGHT * 2);
+  ensureSpace(ctx, 28);
   const { doc, colors } = ctx;
   const header = `${label}${suffix}`;
   const wrapped = doc.splitTextToSize(header, CONTENT_WIDTH - 4);
@@ -123,13 +132,15 @@ function writeReadingBlock(
   leitura: { referencia: string; titulo: string; texto: string },
   optionLabel?: string,
 ) {
+  ensureSpace(ctx, 52);
+
   if (optionLabel) {
     writeLines(ctx, [optionLabel], { fontSize: FONT_SMALL, style: "italic" });
   }
 
   writeSectionTitle(ctx, title, leitura.referencia);
   writeLines(ctx, [formatReadingIntro(leitura)], { style: "italic" });
-  writeLines(ctx, formatReadingBody(leitura.texto));
+  writeLines(ctx, formatReadingBody(leitura.texto, leitura.referencia));
   writeLines(ctx, ["— Palavra do Senhor."], { style: "bold", accent: true });
   writeLines(ctx, ["T. Graças a Deus."]);
   ctx.y += 2;
@@ -140,6 +151,8 @@ function writeSalmoBlock(
   salmo: { referencia: string; refrao: string; texto: string },
   optionLabel?: string,
 ) {
+  ensureSpace(ctx, 36);
+
   if (optionLabel) {
     writeLines(ctx, [optionLabel], { fontSize: FONT_SMALL, style: "italic" });
   }
@@ -162,6 +175,8 @@ function writeEvangelhoBlock(
   const isPaixao = evangelho.titulo.startsWith(
     "Paixão de nosso Senhor Jesus Cristo",
   );
+
+  ensureSpace(ctx, 58);
 
   if (optionLabel) {
     writeLines(ctx, [optionLabel], { fontSize: FONT_SMALL, style: "italic" });
@@ -186,7 +201,7 @@ function writeEvangelhoBlock(
     writeLines(ctx, ["T. Glória a vós, Senhor."]);
   }
 
-  writeLines(ctx, formatReadingBody(evangelho.texto));
+  writeLines(ctx, formatReadingBody(evangelho.texto, evangelho.referencia));
   writeLines(ctx, ["— Palavra da Salvação."], { style: "bold", accent: true });
   writeLines(ctx, ["T. Glória a vós, Senhor."]);
   ctx.y += 2;
@@ -225,6 +240,7 @@ function writeOracaoEucaristicaLinha(
       );
       break;
     case "instituicao":
+      ensureSpace(ctx, 36);
       writeLines(ctx, [linha.texto], {
         style: "bold",
         align: "center",
@@ -299,10 +315,80 @@ function writeOracaoEucaristica(
   ctx.y += 2;
 
   for (const linha of linhas) {
+    if (
+      (linha.tipo === "texto" || linha.tipo === "rubrica") &&
+      /^E segue o Rito da Comunhão/i.test(linha.texto)
+    ) {
+      continue;
+    }
     writeOracaoEucaristicaLinha(ctx, linha);
   }
 
   ctx.y += 2;
+}
+
+function writeRitoComunhao(ctx: PdfContext) {
+  for (const secao of secoesRitoComunhao()) {
+    ensureSpace(ctx, secao.alternativa || secao.texto2 ? 78 : 48);
+    writeSectionTitle(ctx, secao.titulo.toUpperCase());
+
+    if (secao.rubrica) {
+      writeLines(ctx, splitParagraphs(secao.rubrica), {
+        fontSize: FONT_SMALL,
+        style: "italic",
+      });
+    }
+
+    if (secao.texto) {
+      for (const bloco of secao.texto) {
+        writeLines(ctx, splitParagraphs(bloco));
+      }
+    }
+
+    if (secao.alternativa) {
+      writeLines(ctx, ["Ou:"], { fontSize: FONT_SMALL, style: "italic" });
+      for (const bloco of secao.alternativa) {
+        writeLines(ctx, splitParagraphs(bloco), { style: "italic" });
+      }
+    }
+
+    if (secao.resposta && !secao.texto2) {
+      writeLines(ctx, [`T. ${secao.resposta}`], { style: "bold" });
+    }
+
+    if (secao.rubrica2) {
+      writeLines(ctx, splitParagraphs(secao.rubrica2), {
+        fontSize: FONT_SMALL,
+        style: "italic",
+      });
+    }
+
+    if (secao.texto2) {
+      for (const bloco of secao.texto2) {
+        writeLines(ctx, splitParagraphs(bloco));
+      }
+    }
+
+    if (secao.resposta && secao.texto2) {
+      writeLines(ctx, [`T. ${secao.resposta}`], { style: "bold" });
+    }
+
+    if (secao.rubrica3) {
+      writeLines(ctx, splitParagraphs(secao.rubrica3), {
+        fontSize: FONT_SMALL,
+        style: "italic",
+      });
+    }
+
+    if (secao.observacao) {
+      writeLines(ctx, [secao.observacao], {
+        fontSize: FONT_SMALL,
+        style: "italic",
+      });
+    }
+
+    ctx.y += 1;
+  }
 }
 
 export async function generateLiturgiaPdf(
@@ -344,6 +430,12 @@ export async function generateLiturgiaPdf(
   if (data.antifonas?.entrada) {
     writeSectionTitle(ctx, "ANTÍFONA DE ENTRADA");
     writeLines(ctx, splitParagraphs(data.antifonas.entrada));
+    ctx.y += 2;
+  }
+
+  if (deveCantarGloria(liturgical)) {
+    writeSectionTitle(ctx, "GLÓRIA");
+    writeLines(ctx, GLORIA);
     ctx.y += 2;
   }
 
@@ -397,17 +489,47 @@ export async function generateLiturgiaPdf(
     );
   });
 
+  if (deveDizerCredo(liturgical)) {
+    writeSectionTitle(ctx, "PROFISSÃO DE FÉ");
+    writeLines(ctx, splitParagraphs(textoCredo().replace(/\s\/\s/g, " ")));
+    ctx.y += 2;
+  }
+
   writeBannerSection(ctx, "LITURGIA EUCARÍSTICA");
 
   if (data.oracoes.oferendas) {
     writePrayer(ctx, "Oração sobre as Oferendas", data.oracoes.oferendas);
   }
 
+  const selecao = selecionarOracaoEucaristica(
+    data.liturgia,
+    selectedDate,
+    data.cor,
+  );
+  const oracaoJaTemSanto = selecao.oracao.texto.some(
+    (item) => typeof item === "string" && /Santo,\s*Santo,\s*Santo/i.test(item),
+  );
+
+  if (!oracaoJaTemSanto) {
+    ensureSpace(ctx, 42);
+    writeSectionTitle(ctx, "PREFÁCIO");
+    writeLines(
+      ctx,
+      [
+        `${nomePrefacio(liturgical)}. O texto completo segue o Missal Romano.`,
+      ],
+      { style: "italic" },
+    );
+    ctx.y += 1;
+    writeSectionTitle(ctx, "SANTO");
+    writeLines(ctx, [SANTO]);
+    ctx.y += 2;
+  }
+
   writeOracaoEucaristica(ctx, data, selectedDate);
 
-  if (data.antifonas?.comunhao || data.oracoes.comunhao) {
-    writeBannerSection(ctx, "RITO DA COMUNHÃO");
-  }
+  writeBannerSection(ctx, "RITO DA COMUNHÃO");
+  writeRitoComunhao(ctx);
 
   if (data.antifonas?.comunhao) {
     writeSectionTitle(ctx, ANTIFONA_DE_COMUNHAO.toUpperCase());
@@ -425,11 +547,12 @@ export async function generateLiturgiaPdf(
     ctx.y += 2;
   });
 
+  ensureSpace(ctx, 16);
   writeHorizontalRule(ctx);
   writeLines(
     ctx,
     [
-      "O celebrante deve ainda escolher o prefácio próprio do dia quando a Oração Eucarística II, III ou IV for utilizada, ou a inserção do Cânon quando for a Oração Eucarística I.",
+      "O celebrante pode escolher outra Oração Eucarística, prefácio ou inserção quando as rubricas ou a pastoral o exigirem.",
     ],
     { fontSize: FONT_SMALL, style: "italic" },
   );

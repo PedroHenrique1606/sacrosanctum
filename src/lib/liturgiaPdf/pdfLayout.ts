@@ -112,7 +112,7 @@ export function createPdfContext(
 
 
 
-const PAGE_BOTTOM = PAGE_HEIGHT - MARGIN - 8;
+const PAGE_BOTTOM = PAGE_HEIGHT - 16;
 
 
 
@@ -406,12 +406,12 @@ export function writeLiturgiaMetadataHeader(
 
   const dateLineH = LINE_HEIGHT * 0.9;
   const domingoLineH = LINE_HEIGHT * 1.05;
-  const rowGap = 1.5;
-  const anoLineH = LINE_HEIGHT * 0.85;
+  const rowGap = 2.2;
+  const anoLineH = LINE_HEIGHT * 0.95;
 
   const metaBlockH = semana
-    ? padY + dateLineH + rowGap + domingoLineH + padY + anoLineH * 0.35
-    : padY + dateLineH + padY + anoLineH;
+    ? padY + dateLineH + rowGap + domingoLineH + rowGap + anoLineH + padY
+    : padY + dateLineH + rowGap + anoLineH + padY;
 
   setPdfFill(doc, colors.light);
   setPdfDraw(doc, colors.border);
@@ -438,12 +438,11 @@ export function writeLiturgiaMetadataHeader(
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(FONT_SMALL);
-  const anoY = metaBlockY + metaBlockH - padY;
+  const anoY = metaBlockY + metaBlockH - padY - 0.4;
   doc.text(
-    `ANO ${liturgical.anoLiturgico} | ${liturgical.cicloLiturgico}`,
-    rightX,
+    `ANO ${liturgical.anoLiturgico}  |  CICLO ${liturgical.cicloLiturgico}`,
+    MARGIN + padX,
     anoY,
-    { align: "right" },
   );
   resetPdfText(doc);
 
@@ -511,7 +510,7 @@ export function addDocumentFooters(
 
   doc: jsPDF,
 
-  liturgiaTitulo: string,
+  _liturgiaTitulo: string,
 
   colors: LiturgicalColorPalette,
 
@@ -532,36 +531,14 @@ export function addDocumentFooters(
     setPdfText(doc, colors.text);
 
     doc.text(
-
       `Sacrosanctum — cor litúrgica: ${colors.label}`,
-
-      PAGE_WIDTH / 2,
-
+      MARGIN,
       PAGE_HEIGHT - 6,
-
-      { align: "center" },
-
     );
 
-
-
-    if (page === 1) {
-
-      doc.text(
-
-        liturgiaTitulo.length > 60
-
-          ? `${liturgiaTitulo.slice(0, 57)}...`
-
-          : liturgiaTitulo,
-
-        MARGIN + 4,
-
-        PAGE_HEIGHT - 6,
-
-      );
-
-    }
+    doc.text(`${page} / ${total}`, PAGE_WIDTH - MARGIN, PAGE_HEIGHT - 6, {
+      align: "right",
+    });
 
 
 

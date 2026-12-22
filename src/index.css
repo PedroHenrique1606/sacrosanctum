@@ -119,4 +119,8 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  .font-serif {
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+  }
 }

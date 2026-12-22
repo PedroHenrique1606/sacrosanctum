@@ -2,7 +2,7 @@ import type { jsPDF } from "jspdf";
 import { LITURGICAL_CROSS } from "@/lib/liturgicalSymbols";
 
 /** Largura reservada no PDF para a cruz de Malta (Helvetica não renderiza U+2720). */
-export const CROSS_SLOT_WIDTH_MM = 2.8;
+export const CROSS_SLOT_WIDTH_MM = 4.2;
 
 type Segment = { kind: "text"; value: string } | { kind: "cross" };
 
@@ -18,22 +18,23 @@ function parseSegments(line: string): Segment[] {
   return segments;
 }
 
-/** Desenha cruz de Malta (U+2720) com traços — equivalente visual no PDF. */
+/** Desenha cruz latina (sinal da cruz) com traços — Helvetica não renderiza U+2720. */
 export function drawMalteseCross(
   doc: jsPDF,
   x: number,
   y: number,
-  size = 2.4,
+  size = 4,
 ) {
   const cx = x + size / 2;
-  const midY = y - size * 0.32;
-  const top = y - size * 0.78;
-  const bottom = y + size * 0.05;
+  const midY = y - size * 0.48;
+  const top = y - size * 1.08;
+  const bottom = y + size * 0.16;
+  const arm = size * 0.36;
 
-  doc.setDrawColor(0, 0, 0);
-  doc.setLineWidth(0.22);
+  doc.setDrawColor(15, 15, 15);
+  doc.setLineWidth(0.48);
   doc.line(cx, top, cx, bottom);
-  doc.line(x, midY, x + size, midY);
+  doc.line(cx - arm, midY, cx + arm, midY);
 }
 
 function measureRowWidth(doc: jsPDF, row: Segment[]): number {
@@ -112,7 +113,7 @@ function renderSegmentRow(
 
   for (const segment of row) {
     if (segment.kind === "cross") {
-      drawMalteseCross(doc, x, y, 2.4);
+      drawMalteseCross(doc, x, y, 4);
       x += CROSS_SLOT_WIDTH_MM;
       continue;
     }

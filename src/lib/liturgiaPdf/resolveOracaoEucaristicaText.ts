@@ -73,6 +73,42 @@ function parseLinha(raw: string): LinhaOracaoPdf {
   return { tipo: "texto", texto: trimmed };
 }
 
+function speakerPrefix(linha: string): string {
+  return linha.match(/^(CP ou CC|CP|CC|AS|PR|1C|2C|3C|4C|P\.?|T\.?)\s*[:.]?\s*/i)?.[0] ?? "";
+}
+
+function completarVariacao(
+  variacaoTexto: string[],
+  blocoTexto: string[],
+): string[] {
+  if (variacaoTexto.length === 0 || blocoTexto.length === 0) {
+    return variacaoTexto;
+  }
+
+  const abertura = variacaoTexto[0].replace(speakerPrefix(variacaoTexto[0]), "").trim();
+  const base = blocoTexto[0].replace(speakerPrefix(blocoTexto[0]), "").trim();
+  const prefixo = speakerPrefix(blocoTexto[0]) || speakerPrefix(variacaoTexto[0]);
+
+  if (abertura.length >= base.length * 0.9 && /[.!]$/.test(abertura)) {
+    return variacaoTexto.length > 1 ? variacaoTexto : [...variacaoTexto, ...blocoTexto.slice(1)];
+  }
+
+  const hingeMaria = "sempre Virgem Maria,";
+  if (abertura.includes(hingeMaria) && base.includes(hingeMaria)) {
+    const resto = base.slice(base.indexOf(hingeMaria) + hingeMaria.length).trim();
+    return [`${prefixo}${abertura} ${resto}`.trim(), ...blocoTexto.slice(1)];
+  }
+
+  if ((abertura.endsWith(";") || abertura.endsWith(",")) && base.includes(";")) {
+    const resto = base.slice(base.indexOf(";") + 1).trim();
+    if (resto && !abertura.includes(resto.slice(0, 24))) {
+      return [`${prefixo}${abertura} ${resto}`.trim(), ...blocoTexto.slice(1)];
+    }
+  }
+
+  return [...variacaoTexto, ...blocoTexto.slice(variacaoTexto.length)];
+}
+
 function flattenBloco(
   bloco: OracaoEucaristicaBloco,
   ctx: LiturgicalContext,
@@ -87,7 +123,7 @@ function flattenBloco(
       tipo: "rubrica",
       texto: `[${bloco.contexto} — ${variacao.contexto}]`,
     });
-    for (const linha of variacao.texto) {
+    for (const linha of completarVariacao(variacao.texto, bloco.texto)) {
       linhas.push(parseLinha(linha));
     }
     return linhas;
