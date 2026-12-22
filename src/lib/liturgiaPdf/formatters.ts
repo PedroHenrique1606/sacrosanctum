@@ -1,7 +1,10 @@
 import type { Leitura, Salmo } from "@/interfaces/liturgiaTypes";
+import {
+  destacarVersiculos,
+  isNarrativaDramatica,
+  parseLeituraTexto,
+} from "@/lib/parseLeituraTexto";
 import { normalizeLiturgicalCross } from "@/lib/liturgicalSymbols";
-
-const VERSE_PATTERN = /^(\d+(?:,\d+)?(?:-\d+)?(?:[a-z])?)\s*(.*)/;
 
 export function splitParagraphs(text: string): string[] {
   return text
@@ -11,20 +14,35 @@ export function splitParagraphs(text: string): string[] {
 }
 
 export function formatReadingIntro(leitura: Leitura): string {
-  return formatLiturgicalText(`${leitura.titulo}  ${leitura.referencia}`);
+  return formatLiturgicalText(leitura.titulo);
 }
 
-export function formatReadingBody(text: string): string[] {
+export function formatReadingBody(text: string, referencia = ""): string[] {
+  if (isNarrativaDramatica(text)) {
+    return splitParagraphs(text).map((linha) =>
+      destacarVersiculos(linha)
+        .map((parte) =>
+          parte.tipo === "verso" ? `${parte.valor} ` : parte.valor,
+        )
+        .join("")
+        .replace(/\s+/g, " ")
+        .trim(),
+    );
+  }
+
+  const parseada = parseLeituraTexto(text, referencia);
   const lines: string[] = [];
 
-  for (const paragraph of splitParagraphs(text)) {
-    const match = paragraph.match(VERSE_PATTERN);
-    if (match) {
-      const [, numero, resto] = match;
-      lines.push(formatLiturgicalText(`${numero} ${resto}`.trim()));
-    } else {
-      lines.push(formatLiturgicalText(paragraph));
-    }
+  if (parseada.intro) {
+    lines.push(formatLiturgicalText(parseada.intro));
+  }
+
+  for (const verso of parseada.versos) {
+    lines.push(formatLiturgicalText(`${verso.numero} ${verso.texto}`));
+  }
+
+  if (lines.length === 0) {
+    lines.push(formatLiturgicalText(parseada.textoCorrido));
   }
 
   return lines;

@@ -1,259 +1,350 @@
 import backgroundImage from "@/assets/pope-leone-sacada.png";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import portraitImage from "@/assets/pope-leone.png";
 import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { motion } from "framer-motion";
-import { Calendar, MapPin, Cross, Heart, Globe, Users } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import {
+  DOCUMENTOS,
+  FATOS_PONTIFICE,
+  LINHA_DO_TEMPO,
+  ORACAO_PELO_PAPA,
+  PALAVRAS,
+} from "./pontifexData";
 
 export default function PontificePage() {
-    return (
-        <div className="min-h-screen bg-background text-foreground pt-16">
-
-            <motion.section
-                initial={{ opacity: 0, y: -40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1 }}
-                className="relative h-[500px] md:h-[600px] bg-cover bg-center"
-                style={{ backgroundImage: `url(${backgroundImage})` }}
-            >
-                <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" />
-                <div className="relative z-10 flex h-full items-center justify-center">
-                    <div className="text-center text-white px-6">
-                        <motion.div
-                            initial={{ scale: 0.9, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            transition={{ delay: 0.3, duration: 0.8 }}
-                        >
-                            <h1 className="text-5xl md:text-6xl font-bold tracking-wide mb-2">Papa Leão XIV</h1>
-                            <p className="text-xl md:text-2xl italic font-serif">Leonem Decimum Quartum</p>
-                            <p className="mt-4 text-lg max-w-2xl mx-auto opacity-90">
-                                Primeiro Papa Norte-Americano da História
-                            </p>
-                        </motion.div>
-                    </div>
-                </div>
-            </motion.section>
-
-            <motion.section
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-                className="py-12 px-4 max-w-6xl mx-auto"
-            >
-                <div className="grid md:grid-cols-3 gap-6 mb-12">
-                    <Card className="border-primary/20">
-                        <CardContent className="pt-6">
-                            <div className="flex items-center gap-3 mb-3">
-                                <Calendar className="h-5 w-5 text-primary" />
-                                <h3 className="font-semibold">Eleição</h3>
-                            </div>
-                            <p className="text-2xl font-bold text-primary">8 de Maio</p>
-                            <p className="text-sm text-muted-foreground">2025</p>
-                        </CardContent>
-                    </Card>
-
-                    <Card className="border-primary/20">
-                        <CardContent className="pt-6">
-                            <div className="flex items-center gap-3 mb-3">
-                                <MapPin className="h-5 w-5 text-primary" />
-                                <h3 className="font-semibold">Origem</h3>
-                            </div>
-                            <p className="text-2xl font-bold text-primary">Chicago</p>
-                            <p className="text-sm text-muted-foreground">Estados Unidos</p>
-                        </CardContent>
-                    </Card>
-
-                    <Card className="border-primary/20">
-                        <CardContent className="pt-6">
-                            <div className="flex items-center gap-3 mb-3">
-                                <Cross className="h-5 w-5 text-primary" />
-                                <h3 className="font-semibold">Nome Civil</h3>
-                            </div>
-                            <p className="text-lg font-bold text-primary">Robert Francis</p>
-                            <p className="text-sm text-muted-foreground">Prevost, O.S.A.</p>
-                        </CardContent>
-                    </Card>
-                </div>
-
-                <div className="space-y-6">
-                    <div>
-                        <h2 className="text-3xl font-bold mb-6 text-center">Sobre o Santo Padre</h2>
-                        <Separator className="mb-6" />
-                    </div>
-                    
-                    <p className="text-lg leading-relaxed text-muted-foreground">
-                        Papa Leão XIV, nascido <strong className="text-foreground">Robert Francis Prevost</strong> em Chicago, foi eleito ao trono de São Pedro em <strong className="text-foreground">8 de maio de 2025</strong>, tornando-se o <strong className="text-foreground">267º pontífice</strong> da Igreja Católica e o <strong className="text-foreground">primeiro papa norte-americano</strong> da história. Missionário e bispo no Peru por mais de duas décadas, destacou-se pelo serviço aos mais pobres e pela defesa incansável da dignidade humana.
-                    </p>
-                    
-                    <p className="text-lg leading-relaxed text-muted-foreground">
-                        Inspirado por <strong className="text-foreground">São Leão Magno</strong> e <strong className="text-foreground">Leão XIII</strong>, escolheu seu nome pontifício como um compromisso com a defesa da fé e a promoção da justiça social em tempos de intensas transformações. Desde o início de seu pontificado, tem enfatizado a unidade da Igreja, o acolhimento aos marginalizados e o diálogo inter-religioso.
-                    </p>
-                    
-                    <p className="text-lg leading-relaxed text-muted-foreground">
-                        Sob sua liderança, a Igreja reafirma seu papel missionário, com ênfase no Evangelho e na tradição apostólica, enquanto enfrenta os desafios éticos e espirituais da contemporaneidade, como a inteligência artificial e as novas dinâmicas sociais globais.
-                    </p>
-                </div>
-            </motion.section>
-
-            <motion.section
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-                className="bg-muted py-16"
-            >
-                <div className="max-w-6xl mx-auto px-4">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-bold mb-4">Prioridades do Pontificado</h2>
-                        <Separator className="max-w-xs mx-auto" />
-                    </div>
-                    
-                    <div className="grid md:grid-cols-3 gap-6 mb-12">
-                        <motion.div whileHover={{ scale: 1.05 }} transition={{ duration: 0.3 }}>
-                            <Card className="h-full">
-                                <CardHeader>
-                                    <div className="flex items-center gap-3">
-                                        <Heart className="h-6 w-6 text-primary" />
-                                        <CardTitle className="text-lg">Caridade e Justiça Social</CardTitle>
-                                    </div>
-                                </CardHeader>
-                                <CardContent>
-                                    <p className="text-sm text-muted-foreground leading-relaxed">
-                                        Defesa incansável dos mais pobres e marginalizados, promovendo a dignidade humana e a justiça social em todo o mundo.
-                                    </p>
-                                </CardContent>
-                            </Card>
-                        </motion.div>
-
-                        <motion.div whileHover={{ scale: 1.05 }} transition={{ duration: 0.3 }}>
-                            <Card className="h-full">
-                                <CardHeader>
-                                    <div className="flex items-center gap-3">
-                                        <Users className="h-6 w-6 text-primary" />
-                                        <CardTitle className="text-lg">Unidade da Igreja</CardTitle>
-                                    </div>
-                                </CardHeader>
-                                <CardContent>
-                                    <p className="text-sm text-muted-foreground leading-relaxed">
-                                        Fortalecimento da comunhão entre os fiéis e promoção do diálogo ecumênico e inter-religioso.
-                                    </p>
-                                </CardContent>
-                            </Card>
-                        </motion.div>
-
-                        <motion.div whileHover={{ scale: 1.05 }} transition={{ duration: 0.3 }}>
-                            <Card className="h-full">
-                                <CardHeader>
-                                    <div className="flex items-center gap-3">
-                                        <Globe className="h-6 w-6 text-primary" />
-                                        <CardTitle className="text-lg">Missão Evangelizadora</CardTitle>
-                                    </div>
-                                </CardHeader>
-                                <CardContent>
-                                    <p className="text-sm text-muted-foreground leading-relaxed">
-                                        Renovação do ardor missionário da Igreja, levando o Evangelho aos desafios contemporâneos.
-                                    </p>
-                                </CardContent>
-                            </Card>
-                        </motion.div>
-                    </div>
-
-                    <div className="text-center mb-8">
-                        <h2 className="text-3xl font-bold mb-4">Frases e Reflexões</h2>
-                        <Separator className="max-w-xs mx-auto mb-8" />
-                    </div>
-
-                    <div className="grid md:grid-cols-2 gap-6">
-                        <motion.div 
-                            whileHover={{ scale: 1.02, boxShadow: "0 10px 30px rgba(0,0,0,0.1)" }}
-                            transition={{ duration: 0.3 }}
-                        >
-                            <Card className="h-full border-primary/20">
-                                <CardContent className="p-6">
-                                    <div className="text-6xl text-primary/20 mb-2">"</div>
-                                    <blockquote className="text-lg italic leading-relaxed mb-4">
-                                        O mal não irá prevalecer. Estamos todos nas mãos de Deus. Portanto, sem medo, juntos, de mãos dadas, com Deus e uns com os outros, prossigamos.
-                                    </blockquote>
-                                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                        <Calendar className="h-4 w-4" />
-                                        <span>Discurso inaugural, 2025</span>
-                                    </div>
-                                </CardContent>
-                            </Card>
-                        </motion.div>
-                        
-                        <motion.div 
-                            whileHover={{ scale: 1.02, boxShadow: "0 10px 30px rgba(0,0,0,0.1)" }}
-                            transition={{ duration: 0.3 }}
-                        >
-                            <Card className="h-full border-primary/20">
-                                <CardContent className="p-6">
-                                    <div className="text-6xl text-primary/20 mb-2">"</div>
-                                    <blockquote className="text-lg italic leading-relaxed mb-4">
-                                        Essa é a paz de Cristo ressuscitado. Uma paz desarmada, uma paz 'desarmante', humilde e perseverante, que provém de Deus.
-                                    </blockquote>
-                                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                        <Calendar className="h-4 w-4" />
-                                        <span>Mensagem aos fiéis, 2025</span>
-                                    </div>
-                                </CardContent>
-                            </Card>
-                        </motion.div>
-                    </div>
-                </div>
-            </motion.section>
-
-            <motion.section
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1 }}
-                className="py-20 bg-gradient-to-b from-background to-muted text-center px-6"
-            >
-                <div className="max-w-4xl mx-auto">
-                    <motion.div
-                        initial={{ scale: 0.95 }}
-                        whileInView={{ scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                    >
-                        <Badge className="mb-6 text-sm px-4 py-2 bg-primary/10 text-primary hover:bg-primary/20">
-                            Anúncio Papal
-                        </Badge>
-                        <h2 className="text-4xl font-bold mb-8">Habemus Papam</h2>
-                        <Separator className="max-w-md mx-auto mb-10" />
-                        
-                        <Card className="border-primary/20 bg-background/50 backdrop-blur">
-                            <CardContent className="p-8 md:p-12">
-                                <p className="italic text-xl md:text-2xl max-w-3xl mx-auto text-muted-foreground leading-relaxed tracking-wide font-serif">
-                                    <span className="block text-2xl md:text-3xl text-foreground mb-4 font-semibold">
-                                        Annuntio vobis gaudium magnum:
-                                    </span>
-                                    <span className="block text-3xl md:text-4xl text-primary font-bold mb-8">
-                                        Habemus Papam!
-                                    </span>
-                                    <span className="block text-lg md:text-xl leading-loose">
-                                        Eminentissimum ac Reverendissimum Dominum,<br />
-                                        Dominum <strong className="text-foreground">Robertum Franciscum</strong>,<br />
-                                        Sanctae Romanae Ecclesiae Cardinalem <strong className="text-foreground">Prevost</strong>,<br />
-                                        qui sibi nomen imposuit
-                                    </span>
-                                    <span className="block text-4xl md:text-5xl text-primary font-bold mt-6">
-                                        LEONEM XIV
-                                    </span>
-                                </p>
-                            </CardContent>
-                        </Card>
-
-                        <div className="mt-12 text-center">
-                            <p className="text-sm text-muted-foreground italic">
-                                Cidade do Vaticano, 8 de maio de 2025
-                            </p>
-                        </div>
-                    </motion.div>
-                </div>
-            </motion.section>
+  return (
+    <main className="bg-background text-foreground">
+      <section className="bg-[#1a0b0b] text-white">
+        <div className="grid md:grid-cols-2 md:items-stretch">
+          <div className="order-2 flex flex-col justify-center px-4 py-10 md:order-1 md:items-end md:px-10 md:py-16">
+            <div className="w-full max-w-md">
+              <p className="text-xs uppercase tracking-[0.22em] text-white/70">
+                Bispo de Roma · 267º Papa
+              </p>
+              <h1 className="mt-3 font-serif text-5xl font-bold tracking-tight md:text-6xl">
+                Papa Leão XIV
+              </h1>
+              <p className="mt-2 font-serif text-xl italic text-white/90 md:text-2xl">
+                Leo XIV
+              </p>
+              <p className="mt-5 text-base leading-relaxed text-white/80 md:text-lg">
+                Robert Francis Prevost, primeiro Papa nascido nos Estados Unidos e
+                primeiro agostiniano na cátedra de Pedro.
+              </p>
+            </div>
+          </div>
+          <img
+            src={backgroundImage}
+            alt="Papa Leão XIV acenando da sacada da Basílica de São Pedro"
+            className="order-1 h-72 w-full object-cover object-[42%_14%] sm:h-96 md:order-2 md:h-full md:min-h-[32rem]"
+          />
         </div>
-    )
+      </section>
+
+      <section className="border-b bg-muted/40">
+        <div className="mx-auto grid max-w-4xl grid-cols-2 gap-px bg-border md:grid-cols-4">
+          {FATOS_PONTIFICE.map((fato) => (
+            <div key={fato.rotulo} className="bg-background px-4 py-5 md:px-5">
+              <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                {fato.rotulo}
+              </p>
+              <p className="mt-2 font-serif text-lg font-semibold leading-snug md:text-xl">
+                {fato.valor}
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">{fato.detalhe}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-4xl space-y-16 px-4 py-12 md:py-16">
+        <section className="space-y-6">
+          <header className="space-y-2">
+            <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
+              Biografia
+            </p>
+            <h2 className="font-serif text-3xl font-bold tracking-tight">
+              Sobre o Santo Padre
+            </h2>
+          </header>
+
+          <div className="grid items-start gap-8 md:grid-cols-[200px_1fr]">
+            <figure className="mx-auto w-44 md:mx-0 md:w-full">
+              <img
+                src={portraitImage}
+                alt="Retrato oficial do Papa Leão XIV"
+                className="aspect-[3/4] w-full rounded-xl object-cover object-top shadow-sm"
+              />
+            </figure>
+
+            <div className="space-y-4 font-serif text-lg leading-relaxed">
+              <p>
+                Papa Leão XIV nasceu{" "}
+                <strong>Robert Francis Prevost</strong> em 14 de setembro de
+                1955, em Chicago. Foi eleito em{" "}
+                <strong>8 de maio de 2025</strong> e, no dia 18, iniciou
+                solenemente o ministério petrino. É o primeiro Papa proveniente
+                dos Estados Unidos e o primeiro pertencente à Ordem de Santo
+                Agostinho.
+              </p>
+              <p>
+                Agostiniano, missionário e bispo no Peru por longos anos,
+                recebeu a cidadania peruana em 2015. Foi prior-geral da Ordem,
+                bispo de Chiclayo e, a partir de 2023, prefeito do Dicastério
+                para os Bispos. Fala inglês, espanhol, português, francês e
+                italiano.
+              </p>
+              <p>
+                Escolheu o nome Leão XIV porque, como explicou aos cardeais, o
+                Papa Leão XIII enfrentou a questão social da primeira revolução
+                industrial com a encíclica <em>Rerum novarum</em>. Hoje, a
+                Igreja oferece a doutrina social diante de outra revolução,
+                marcada pela inteligência artificial, pela dignidade humana,
+                pela justiça e pelo trabalho.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="space-y-6">
+          <header className="space-y-2">
+            <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
+              Santo Agostinho
+            </p>
+            <h2 className="font-serif text-3xl font-bold tracking-tight">
+              Lema e brasão
+            </h2>
+          </header>
+
+          <Card>
+            <CardContent className="space-y-4 px-6">
+              <p className="font-serif text-3xl font-semibold italic">
+                In Illo uno unum
+              </p>
+              <p className="font-serif text-lg leading-relaxed">
+                O lema vem da Exposição de Santo Agostinho sobre o Salmo 127:
+                embora os cristãos sejam muitos, no único Cristo são uma só
+                coisa. O próprio Leão XIV recordou que a unidade e a comunhão
+                fazem parte do carisma agostiniano e do seu modo de servir a
+                Igreja.
+              </p>
+              <Separator />
+              <p className="leading-relaxed text-muted-foreground">
+                O brasão conserva os traços escolhidos na ordenação episcopal:
+                no alto, a flor-de-lis sobre fundo azul; embaixo, o livro
+                fechado e o coração transpassado pela flecha, sinal da Ordem de
+                Santo Agostinho e das palavras “Feriste meu coração com a tua
+                Palavra”.
+              </p>
+            </CardContent>
+          </Card>
+        </section>
+
+        <section className="space-y-6">
+          <header className="space-y-2">
+            <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
+              Vocação e serviço
+            </p>
+            <h2 className="font-serif text-3xl font-bold tracking-tight">
+              Caminho até o pontificado
+            </h2>
+          </header>
+
+          <ol className="space-y-0 border-l border-border pl-6">
+            {LINHA_DO_TEMPO.map((passo) => (
+              <li key={passo.ano} className="relative pb-8 last:pb-0">
+                <span
+                  className="absolute -left-[1.91rem] top-1.5 size-3 rounded-full border-2 border-background bg-primary"
+                  aria-hidden
+                />
+                <p className="text-sm font-semibold tracking-wide text-muted-foreground">
+                  {passo.ano}
+                </p>
+                <h3 className="mt-1 font-serif text-xl font-semibold">
+                  {passo.titulo}
+                </h3>
+                <p className="mt-1 leading-relaxed text-muted-foreground">
+                  {passo.texto}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="space-y-6">
+          <header className="space-y-2">
+            <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
+              Magistério
+            </p>
+            <h2 className="font-serif text-3xl font-bold tracking-tight">
+              Documentos do pontificado
+            </h2>
+          </header>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            {DOCUMENTOS.map((documento) => (
+              <Card key={documento.titulo} className="h-full">
+                <CardContent className="flex h-full flex-col gap-3 px-6">
+                  <Badge variant="secondary">{documento.tipo}</Badge>
+                  <h3 className="font-serif text-2xl font-semibold italic">
+                    {documento.titulo}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">{documento.data}</p>
+                  <p className="flex-1 leading-relaxed text-muted-foreground">
+                    {documento.texto}
+                  </p>
+                  <a
+                    href={documento.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
+                  >
+                    Ler no site da Santa Sé
+                    <ExternalLink className="size-4" />
+                  </a>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        <section className="space-y-6">
+          <header className="space-y-2">
+            <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
+              Palavras do Papa
+            </p>
+            <h2 className="font-serif text-3xl font-bold tracking-tight">
+              Frases e reflexões
+            </h2>
+          </header>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            {PALAVRAS.map((palavra) => (
+              <blockquote
+                key={palavra.texto}
+                className="flex h-full flex-col rounded-xl border bg-card p-6"
+              >
+                <p className="font-serif text-xl leading-relaxed italic">
+                  “{palavra.texto}”
+                </p>
+                <footer className="mt-5 text-sm text-muted-foreground">
+                  <a
+                    href={palavra.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline-offset-4 hover:underline"
+                  >
+                    {palavra.fonte}
+                  </a>
+                  <span aria-hidden> · </span>
+                  <span>{palavra.data}</span>
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+        </section>
+
+        <section className="space-y-6 text-center">
+          <header className="space-y-2">
+            <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
+              8 de maio de 2025
+            </p>
+            <h2 className="font-serif text-3xl font-bold tracking-tight">
+              Habemus Papam
+            </h2>
+          </header>
+
+          <Card>
+            <CardContent className="space-y-8 px-6 py-2 md:px-10">
+              <div className="space-y-3 font-serif leading-relaxed">
+                <p className="text-xl italic md:text-2xl">
+                  Annuntio vobis gaudium magnum:
+                </p>
+                <p className="text-3xl font-bold md:text-4xl">Habemus Papam!</p>
+                <p className="text-lg text-muted-foreground md:text-xl">
+                  Eminentissimum ac Reverendissimum Dominum,
+                  <br />
+                  Dominum <strong className="text-foreground">Robertum Franciscum</strong>,
+                  <br />
+                  Sanctae Romanae Ecclesiae Cardinalem{" "}
+                  <strong className="text-foreground">Prevost</strong>,
+                  <br />
+                  qui sibi nomen imposuit
+                </p>
+                <p className="text-3xl font-bold tracking-wide md:text-4xl">
+                  Leonem XIV
+                </p>
+              </div>
+
+              <Separator />
+
+              <div className="space-y-3 font-serif leading-relaxed">
+                <p className="text-lg italic text-muted-foreground">
+                  Anuncio-vos uma grande alegria: temos Papa!
+                </p>
+                <p className="text-lg md:text-xl">
+                  O eminentíssimo e reverendíssimo senhor,
+                  <br />
+                  o senhor <strong>Robert Francis</strong>,
+                  <br />
+                  Cardeal da Santa Igreja Romana{" "}
+                  <strong>Prevost</strong>,
+                  <br />
+                  que tomou o nome de
+                </p>
+                <p className="text-3xl font-bold md:text-4xl">Leão XIV</p>
+              </div>
+            </CardContent>
+          </Card>
+          <p className="text-sm italic text-muted-foreground">
+            Cidade do Vaticano, varanda da Basílica de São Pedro
+          </p>
+        </section>
+
+        <section className="space-y-6">
+          <header className="space-y-2 text-center">
+            <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
+              Comunhão com o Sucessor de Pedro
+            </p>
+            <h2 className="font-serif text-3xl font-bold tracking-tight">
+              Oração pelo Papa
+            </h2>
+          </header>
+
+          <Card>
+            <CardContent className="space-y-5 px-6 md:px-8">
+              <dl className="space-y-3 font-serif text-lg leading-relaxed">
+                {ORACAO_PELO_PAPA.versiculos.map((linha) => (
+                  <div key={linha.texto} className="grid grid-cols-[2rem_1fr] gap-2">
+                    <dt className="font-semibold">{linha.voz}</dt>
+                    <dd>{linha.texto}</dd>
+                  </div>
+                ))}
+              </dl>
+              <Separator />
+              <p className="font-serif text-lg leading-relaxed">
+                <span className="font-semibold">Oremos. </span>
+                {ORACAO_PELO_PAPA.oracao} Amém.
+              </p>
+            </CardContent>
+          </Card>
+        </section>
+
+        <footer className="border-t pt-6 text-center text-sm text-muted-foreground">
+          <p>
+            Biografia, lema e textos citados segundo a Santa Sé.{" "}
+            <a
+              href="https://www.vatican.va/content/leo-xiv/pt/biography/documents/biografia_leone-xiv.html"
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-foreground underline-offset-4 hover:underline"
+            >
+              Ler a biografia oficial
+            </a>
+          </p>
+        </footer>
+      </div>
+    </main>
+  );
 }

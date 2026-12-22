@@ -145,7 +145,9 @@ function pontuarVariacao(
   }
   if (tituloContem(ctx, "epifania") && c.includes("epifania")) return 100;
   if (
-    (tituloContem(ctx, "natal") || ctx.tempo === "natal") &&
+    (tituloContem(ctx, "natal", "sagrada familia", "maria mae de deus") ||
+      ctx.tempo === "natal" ||
+      ctx.isOitavaNatal) &&
     c.includes("natal")
   ) {
     return 100;
@@ -157,7 +159,15 @@ function pontuarVariacao(
     return 95;
   }
   if (ctx.tempo === "pascoa" && c.includes("pascal")) return 90;
-  if (ctx.isDomingo && c.includes("domingo")) return 85;
+  if (
+    ctx.isDomingo &&
+    c.includes("domingo") &&
+    ctx.tempo !== "natal" &&
+    ctx.tempo !== "pascoa" &&
+    !ctx.isOitavaNatal
+  ) {
+    return 85;
+  }
   if (ctx.isFeria && c.includes("feria")) return 70;
 
   return 0;
@@ -197,7 +207,9 @@ export function selecionarOracaoEucaristica(
     throw new Error("Oração eucarística não encontrada nos dados do Sacrosanctum.");
   }
 
-  const justificativa = vencedor.motivos.join(" ");
+  const justificativa = vencedor.motivos
+    .filter((motivo) => !motivo.startsWith("Oração reservada"))
+    .join(". ");
 
   const observacaoCelebrante =
     "Sugestão automática com base no título da liturgia e no dia da semana, segundo o costume do Missal Romano. O sacerdote celebrante pode e deve escolher outra oração ou variação quando as rubricas ou a pastoral o exigirem.";

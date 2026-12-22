@@ -3,6 +3,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { LeituraLiturgica } from "@/components/LeituraLiturgica";
 import type { CorLiturgica, LiturgiaDiaResponse } from "@/interfaces/liturgiaTypes";
 import { cn } from "@/lib/utils";
 import {
@@ -608,7 +609,7 @@ function Liturgia() {
               ))}
             </TabsContent>
 
-            <TabsContent value="primeira" className={`${fontSize} space-y-4`}>
+            <TabsContent value="primeira" className={`${fontSize} space-y-8`}>
               {liturgiaData?.leituras.primeiraLeitura && liturgiaData.leituras.primeiraLeitura.length > 1 && (
                 <div className="bg-muted/50 border-l-4 border-primary px-4 py-3 rounded-r-lg mb-6">
                   <p className="text-sm font-semibold text-muted-foreground">
@@ -617,47 +618,22 @@ function Liturgia() {
                 </div>
               )}
               {liturgiaData?.leituras.primeiraLeitura?.map((leitura, index) => (
-                <div key={index} className={`${index > 0 ? 'pt-6 border-t-2 border-dashed border-muted' : ''}`}>
-                  {liturgiaData.leituras.primeiraLeitura && liturgiaData.leituras.primeiraLeitura.length > 1 && (
-                    <div className="flex items-center gap-2 mb-3">
-                      <span className="bg-primary text-primary-foreground text-xs font-bold px-2 py-1 rounded">
-                        Opção {index + 1}
-                      </span>
-                    </div>
-                  )}
-                  <div className="text-center mb-4">
-                    <h2 className="text-xl font-bold text-primary uppercase">Primeira Leitura</h2>
-                  </div>
-                  <div className="text-right mb-4">
-                    <p className="italic text-sm text-muted-foreground">{leitura.titulo}</p>
-                  </div>
-                  <div className="mb-4">
-                    <p className="text-sm">
-                      <span className="text-primary">Leitura da {leitura.titulo.replace('Leitura do ', '')} </span>
-                      <span className="text-primary font-semibold">{leitura.referencia}</span>
-                    </p>
-                  </div>
-                  <div className="space-y-3">
-                    {leitura.texto.split('\n').map((paragrafo, i) => {
-                      const trimmed = paragrafo.trim();
-                      if (!trimmed) return null;
-                      const match = trimmed.match(/^(\d+(?:,\d+)?(?:-\d+)?(?:[a-z])?)\s*(.*)/);
-                      if (match) {
-                        const [, numero, texto] = match;
-                        return (
-                          <div key={i} className="flex">
-                            <span className="text-primary font-semibold mr-3 flex-shrink-0">{numero}</span>
-                            <p className="leading-relaxed">{texto}</p>
-                          </div>
-                        );
-                      }
-                      return (
-                        <p key={i} className="leading-relaxed">{trimmed}</p>
-                      );
-                    })}
-                  </div>
-                  <p className="mt-4 font-semibold pb-2">— Palavra do Senhor.</p>
-                  <p>— Graças a Deus.</p>
+                <div key={index} className={`${index > 0 ? 'pt-8 border-t-2 border-dashed border-muted' : ''}`}>
+                  <LeituraLiturgica
+                    secao="Primeira Leitura"
+                    leitura={leitura}
+                    fontSizeClass={fontSize}
+                    opcaoLabel={
+                      liturgiaData.leituras.primeiraLeitura &&
+                      liturgiaData.leituras.primeiraLeitura.length > 1
+                        ? `Opção ${index + 1}`
+                        : undefined
+                    }
+                    dialogo={{
+                      proclamacao: "Palavra do Senhor.",
+                      resposta: "Graças a Deus.",
+                    }}
+                  />
                 </div>
               ))}
             </TabsContent>
@@ -700,7 +676,7 @@ function Liturgia() {
               ))}
             </TabsContent>
 
-            <TabsContent value="segunda" className={`${fontSize} space-y-4`}>
+            <TabsContent value="segunda" className={`${fontSize} space-y-8`}>
               {liturgiaData?.leituras.segundaLeitura && liturgiaData.leituras.segundaLeitura.length > 0 ? (
                 <>
                   {liturgiaData.leituras.segundaLeitura.length > 1 && (
@@ -711,50 +687,22 @@ function Liturgia() {
                     </div>
                   )}
                   {liturgiaData.leituras.segundaLeitura.map((leitura, index) => (
-                    <div key={index} className={`${index > 0 ? 'pt-6 border-t-2 border-dashed border-muted' : ''}`}>
-                      {liturgiaData.leituras.segundaLeitura && liturgiaData.leituras.segundaLeitura.length > 1 && (
-                        <div className="flex items-center gap-2 mb-3">
-                          <span className="bg-primary text-primary-foreground text-xs font-bold px-2 py-1 rounded">
-                            Opção {index + 1}
-                          </span>
-                        </div>
-                      )}
-                      <div className="text-center mb-4">
-                        <h2 className="text-xl font-bold text-primary uppercase">Segunda Leitura</h2>
-                      </div>
-                      <div className="text-right mb-4">
-                        <p className="italic text-sm text-muted-foreground">{leitura.titulo}</p>
-                      </div>
-                      <div className="mb-4">
-                        <p className="text-sm">
-                          <span className="text-primary">Leitura da {leitura.titulo.replace('Leitura do ', '')} </span>
-                          <span className="text-primary font-semibold">{leitura.referencia}</span>
-                        </p>
-                      </div>
-                      <div className="space-y-3">
-                        {leitura.texto.split('\n').map((paragrafo, i) => {
-                          const trimmed = paragrafo.trim();
-                          if (!trimmed) return null;
-                          
-                          const match = trimmed.match(/^(\d+(?:,\d+)?(?:-\d+)?(?:[a-z])?)\s*(.*)/);
-                          if (match) {
-                            const [, numero, texto] = match;
-                            return (
-                              <div key={i} className="flex">
-                                <span className="text-primary font-semibold mr-3 flex-shrink-0">{numero}</span>
-                                <p className="leading-relaxed">{texto}</p>
-                              </div>
-                            );
-                          }
-                          return (
-                            <p key={i} className="leading-relaxed">{trimmed}</p>
-                          );
-                        })}
-                      </div>
-                      <div className="mt-6">
-                        <p className="font-semibold">— Palavra do Senhor.</p>
-                        <p>— Graças a Deus.</p>
-                      </div>
+                    <div key={index} className={`${index > 0 ? 'pt-8 border-t-2 border-dashed border-muted' : ''}`}>
+                      <LeituraLiturgica
+                        secao="Segunda Leitura"
+                        leitura={leitura}
+                        fontSizeClass={fontSize}
+                        opcaoLabel={
+                          liturgiaData.leituras.segundaLeitura &&
+                          liturgiaData.leituras.segundaLeitura.length > 1
+                            ? `Opção ${index + 1}`
+                            : undefined
+                        }
+                        dialogo={{
+                          proclamacao: "Palavra do Senhor.",
+                          resposta: "Graças a Deus.",
+                        }}
+                      />
                     </div>
                   ))}
                 </>
@@ -763,7 +711,7 @@ function Liturgia() {
               )}
             </TabsContent>
 
-            <TabsContent value="evangelho">
+            <TabsContent value="evangelho" className={`${fontSize} space-y-8`}>
               {liturgiaData?.leituras.evangelho && liturgiaData.leituras.evangelho.length > 1 && (
                 <div className="bg-muted/50 border-l-4 border-primary px-4 py-3 rounded-r-lg mb-6">
                   <p className="text-sm font-semibold text-muted-foreground">
@@ -772,62 +720,26 @@ function Liturgia() {
                 </div>
               )}
               {liturgiaData?.leituras.evangelho?.map((evangelho, index) => {
-                const isPaixao = evangelho.titulo.startsWith("Paixão de nosso Senhor Jesus Cristo");
+                const isPaixao = evangelho.titulo.toLowerCase().startsWith("paixão de nosso senhor jesus cristo");
 
                 return (
-                  <div key={index} className={`${index > 0 ? 'pt-6 border-t-2 border-dashed border-muted' : ''}`}>
-                    {liturgiaData.leituras.evangelho && liturgiaData.leituras.evangelho.length > 1 && (
-                      <div className="flex items-center gap-2 mb-3">
-                        <span className="bg-primary text-primary-foreground text-xs font-bold px-2 py-1 rounded">
-                          Opção {index + 1}
-                        </span>
-                      </div>
-                    )}
-                    <div className="text-center mb-4">
-                      <h2 className="text-xl font-bold text-primary uppercase">Evangelho</h2>
-                    </div>
-                    <div className="text-right mb-4">
-                      <p className="italic text-sm text-muted-foreground">
-                        {evangelho.titulo.split(/(✠)/g).map((parte, idx) =>
-                          parte === '✠' ? (
-                            <span key={idx} className="text-red-600 dark:text-red-400 font-bold">{parte}</span>
-                          ) : (
-                            <span key={idx}>{parte}</span>
-                          )
-                        )}
-                      </p>
-                    </div>
-                    <div className="mb-4">
-                      <p className="text-sm">
-                        <span className="text-primary font-semibold">{evangelho.referencia}</span>
-                      </p>
-                    </div>
-                    <div className={`${fontSize}`}>
-                      {!isPaixao && <p className="mb-4">— Glória a vós, Senhor.</p>}
-
-                      <div className="space-y-3 mt-4">
-                        {evangelho.texto.split('\n').map((paragrafo, i) => {
-                          const trimmed = paragrafo.trim();
-                          if (!trimmed) return null;
-                          const match = trimmed.match(/^(\d+(?:,\d+)?(?:-\d+)?(?:[a-z])?)\s*(.*)/);
-                          if (match) {
-                            const [, numero, texto] = match;
-                            return (
-                              <div key={i} className="flex">
-                                <span className="text-primary font-semibold mr-3 flex-shrink-0">{numero}</span>
-                                <p className="leading-relaxed">{texto}</p>
-                              </div>
-                            );
-                          }
-                          return (
-                            <p key={i} className="leading-relaxed">{trimmed}</p>
-                          );
-                        })}
-                      </div>
-
-                      <p className="mt-4 font-semibold">— Palavra da Salvação.</p>
-                      <p>— Glória a vós, Senhor.</p>
-                    </div>
+                  <div key={index} className={`${index > 0 ? 'pt-8 border-t-2 border-dashed border-muted' : ''}`}>
+                    <LeituraLiturgica
+                      secao="Evangelho"
+                      leitura={evangelho}
+                      fontSizeClass={fontSize}
+                      opcaoLabel={
+                        liturgiaData.leituras.evangelho &&
+                        liturgiaData.leituras.evangelho.length > 1
+                          ? `Opção ${index + 1}`
+                          : undefined
+                      }
+                      dialogo={{
+                        abertura: isPaixao ? undefined : "Glória a vós, Senhor.",
+                        proclamacao: "Palavra da Salvação.",
+                        resposta: "Glória a vós, Senhor.",
+                      }}
+                    />
                   </div>
                 );
               })}
